@@ -232,6 +232,40 @@
       height: 100%;
       border: 0;
     }
+    .apple-music-card {
+      margin-top: 8px;
+      overflow: hidden;
+      border: 1px solid #ff4fa3;
+      border-radius: 8px;
+      background: #080510;
+      box-shadow: 0 0 8px #ff4fa355;
+    }
+    .apple-music-play {
+      width: 100%;
+      min-height: 150px;
+      border: 0;
+      background:
+        radial-gradient(circle at center, #ff4fa322 0 4px, transparent 5px),
+        #080510;
+      color: #fff36b;
+      text-shadow: 0 0 7px #ffe600;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .apple-music-play:hover, .apple-music-play:focus-visible {
+      outline: 1px solid #62f7ff;
+      background-color: #351044;
+    }
+    .apple-music-card iframe {
+      display: block;
+      width: 100%;
+      height: 450px;
+      border: 0;
+    }
+    .apple-music-card.is-song iframe {
+      height: 175px;
+    }
     .empty { color: #c6b3d5; font-size: 12px; text-align: center; }
     footer { margin-top: 15px; color: #62f7ff; text-shadow: 0 0 6px #00dfff; font-size: 10px; line-height: 1.7; }
 
@@ -412,6 +446,35 @@
       }
     }
 
+    function getAppleMusicEmbedUrl(rawUrl) {
+      try {
+        const url = new URL(rawUrl);
+        const host = url.hostname.toLowerCase();
+        if (host !== "music.apple.com" && host !== "embed.music.apple.com") {
+          return null;
+        }
+
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (parts.length < 3) {
+          return null;
+        }
+
+        const kind = parts[1];
+        if (!["album", "song", "playlist", "music-video"].includes(kind)) {
+          return null;
+        }
+
+        url.hostname = "embed.music.apple.com";
+        url.protocol = "https:";
+        return {
+          src: url.toString(),
+          kind
+        };
+      } catch {
+        return null;
+      }
+    }
+
     function renderPostMessage(container, message) {
       const urlPattern = /https?:\/\/[^\s<]+/gi;
       let lastIndex = 0;
@@ -443,7 +506,33 @@
           card.append(playButton);
           container.append(card);
         } else {
-          container.append(document.createTextNode(rawUrl));
+          const appleMusic = getAppleMusicEmbedUrl(rawUrl);
+          if (appleMusic) {
+            const card = document.createElement("div");
+            card.className = "apple-music-card";
+            if (appleMusic.kind === "song") {
+              card.classList.add("is-song");
+            }
+
+            const playButton = document.createElement("button");
+            playButton.className = "apple-music-play";
+            playButton.type = "button";
+            playButton.textContent = "▶ Apple Musicを試聴";
+            playButton.setAttribute("aria-label", "Apple Musicを試聴");
+            playButton.addEventListener("click", () => {
+              const iframe = document.createElement("iframe");
+              iframe.src = appleMusic.src;
+              iframe.title = "Apple Music試聴プレーヤー";
+              iframe.allow = "autoplay *; encrypted-media *; fullscreen *";
+              iframe.referrerPolicy = "strict-origin-when-cross-origin";
+              iframe.allowFullscreen = true;
+              card.replaceChildren(iframe);
+            }, { once: true });
+            card.append(playButton);
+            container.append(card);
+          } else {
+            container.append(document.createTextNode(rawUrl));
+          }
         }
 
         if (trailingPunctuation) {

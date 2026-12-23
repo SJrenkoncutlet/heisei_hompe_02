@@ -23,3 +23,12 @@ VS CodeのLive Serverなどで `heisei_hompe_02.html` を配信すると確認�
 - `https://youtu.be/動画ID`
 - `https://www.youtube.com/shorts/動画ID`
 - `https://www.youtube.com/embed/動画ID`
+
+## Apple Music試聴埋め込み
+
+投稿本文にApple MusicのURLを含めると、投稿に再生ボタンが表示されます。ボタンを押すまでApple Musicプレーヤーは読み込まれません。
+
+対応URL:
+- `https://music.apple.com/地域/album/アルバム名/アルバムID`
+- `https://music.apple.com/地域/song/曲名/曲ID`
+- `https://music.apple.com/地域/playlist/プレイリスト名/プレイリストID`
