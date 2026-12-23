@@ -13,3 +13,13 @@ VS CodeのLive Serverなどで `heisei_hompe_02.html` を配信すると確認�
 4. Firestoreのセキュリティルールで、`bbs-posts` コレクションへの読み書きを適切に制限・検証してください。公開掲示板として使う前に、スパム対策も設定してください。
 
 設定後は、VS CodeのLive Serverなどでページを配信して確認してください。Firebaseを使う場合、Firestoreの設定やルールに問題があると投稿・読み込み時に画面へエラーが表示されます。
+
+## YouTube音楽埋め込み
+
+投稿本文にYouTube動画のURLを含めると、投稿に再生ボタンが表示されます。ボタンを押すまでYouTubeプレーヤーは読み込まれません。
+
+対応URL:
+- `https://www.youtube.com/watch?v=動画ID`
+- `https://youtu.be/動画ID`
+- `https://www.youtube.com/shorts/動画ID`
+- `https://www.youtube.com/embed/動画ID`
