@@ -233,9 +233,11 @@
       border: 0;
     }
     .youtube-card.is-playing {
-      width: 100%;
-      height: min(40vh, 240px);
-      aspect-ratio: auto;
+      width: min(60%, calc(min(40vh, 240px) * 16 / 9));
+      max-width: 100%;
+      max-height: min(40vh, 240px);
+      height: auto;
+      aspect-ratio: 16 / 9;
       margin-inline: auto;
     }
     .youtube-card.is-playing iframe {
@@ -278,7 +280,8 @@
       height: 145px;
     }
     .apple-music-card.is-playing {
-      width: 100%;
+      width: 60%;
+      max-width: 100%;
       height: min(40vh, 240px);
     }
     .apple-music-card.is-playing.is-song {
