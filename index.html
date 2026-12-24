@@ -488,6 +488,9 @@
           return null;
         }
 
+        parts[0] = "jp";
+        url.pathname = `/${parts.join("/")}`;
+        url.searchParams.set("l", "ja-JP");
         url.hostname = "embed.music.apple.com";
         url.protocol = "https:";
         return {
@@ -520,7 +523,7 @@
           playButton.setAttribute("aria-label", "YouTube音楽を再生");
           playButton.addEventListener("click", () => {
             const iframe = document.createElement("iframe");
-            iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+            iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&hl=ja&cc_lang_pref=ja`;
             iframe.title = "YouTube音楽プレーヤー";
             iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
             iframe.referrerPolicy = "strict-origin-when-cross-origin";
