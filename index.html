@@ -234,11 +234,13 @@
     }
     .youtube-card.is-playing {
       width: 100%;
+      height: min(40vh, 240px);
+      aspect-ratio: auto;
       margin-inline: auto;
     }
     .youtube-card.is-playing iframe {
       width: 100%;
-      height: 200%;
+      height: 100%;
       transform: none;
     }
     .apple-music-card {
@@ -277,14 +279,14 @@
     }
     .apple-music-card.is-playing {
       width: 100%;
-      height: 150px;
+      height: min(40vh, 240px);
     }
     .apple-music-card.is-playing.is-song {
-      height: 72.5px;
+      height: min(25vh, 120px);
     }
     .apple-music-card.is-playing iframe {
       width: 100%;
-      height: 200%;
+      height: 100%;
     }
     .empty { color: #c6b3d5; font-size: 12px; text-align: center; }
     footer { margin-top: 15px; color: #62f7ff; text-shadow: 0 0 6px #00dfff; font-size: 10px; line-height: 1.7; }
@@ -523,6 +525,7 @@
             iframe.allowFullscreen = true;
             card.classList.add("is-playing");
             card.replaceChildren(iframe);
+            card.scrollIntoView({ block: "nearest", behavior: "smooth" });
           }, { once: true });
           card.append(playButton);
           container.append(card);
@@ -549,6 +552,7 @@
               iframe.allowFullscreen = true;
               card.classList.add("is-playing");
               card.replaceChildren(iframe);
+              card.scrollIntoView({ block: "nearest", behavior: "smooth" });
             }, { once: true });
             card.append(playButton);
             container.append(card);
