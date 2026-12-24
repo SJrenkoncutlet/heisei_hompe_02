@@ -232,6 +232,10 @@
       height: 100%;
       border: 0;
     }
+    .youtube-card.is-playing {
+      width: min(100%, 280px);
+      margin-inline: auto;
+    }
     .apple-music-card {
       margin-top: 8px;
       overflow: hidden;
@@ -260,11 +264,11 @@
     .apple-music-card iframe {
       display: block;
       width: 100%;
-      height: 450px;
+      height: 300px;
       border: 0;
     }
     .apple-music-card.is-song iframe {
-      height: 175px;
+      height: 145px;
     }
     .empty { color: #c6b3d5; font-size: 12px; text-align: center; }
     footer { margin-top: 15px; color: #62f7ff; text-shadow: 0 0 6px #00dfff; font-size: 10px; line-height: 1.7; }
@@ -501,6 +505,7 @@
             iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
             iframe.referrerPolicy = "strict-origin-when-cross-origin";
             iframe.allowFullscreen = true;
+            card.classList.add("is-playing");
             card.replaceChildren(iframe);
           }, { once: true });
           card.append(playButton);
