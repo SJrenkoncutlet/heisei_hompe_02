@@ -233,8 +233,14 @@
       border: 0;
     }
     .youtube-card.is-playing {
-      width: min(100%, 280px);
+      width: min(100%, 140px);
       margin-inline: auto;
+    }
+    .youtube-card.is-playing iframe {
+      width: 200%;
+      height: 200%;
+      transform: scale(.5);
+      transform-origin: top left;
     }
     .apple-music-card {
       margin-top: 8px;
@@ -269,6 +275,19 @@
     }
     .apple-music-card.is-song iframe {
       height: 145px;
+    }
+    .apple-music-card.is-playing {
+      width: 50%;
+      height: 150px;
+    }
+    .apple-music-card.is-playing.is-song {
+      height: 72.5px;
+    }
+    .apple-music-card.is-playing iframe {
+      width: 200%;
+      height: 200%;
+      transform: scale(.5);
+      transform-origin: top left;
     }
     .empty { color: #c6b3d5; font-size: 12px; text-align: center; }
     footer { margin-top: 15px; color: #62f7ff; text-shadow: 0 0 6px #00dfff; font-size: 10px; line-height: 1.7; }
@@ -531,6 +550,7 @@
               iframe.allow = "autoplay *; encrypted-media *; fullscreen *";
               iframe.referrerPolicy = "strict-origin-when-cross-origin";
               iframe.allowFullscreen = true;
+              card.classList.add("is-playing");
               card.replaceChildren(iframe);
             }, { once: true });
             card.append(playButton);
